@@ -7,11 +7,11 @@
   installShellFiles,
 }: let
   pname = "mitos";
-  version = "0.2.1";
+  version = "0.3.0";
 
   hashes = {
-    x86_64-linux = "sha256-CkzLsO2ixewMcCEJcNOh1flHFQEbCwP/+dkmlnWmc6g=";
-    aarch64-linux = "sha256-tcXqH7HyLEDHyNbq2mWWMMlVC6HZWLwBi6ykf3iHWjg=";
+    x86_64-linux = "sha256-PFddQyl8vDmhnK2AV/D1d2hpmUa//dOWJZaSyLrcNhQ=";
+    aarch64-linux = "sha256-Tzm2IrDW7vWalehszoGjzTlulnlPcPJWrqy+qkfjpv0=";
   };
 
   arch =
