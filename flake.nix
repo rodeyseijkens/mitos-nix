@@ -29,9 +29,11 @@
 
     overlays.mitos = self.overlays.default;
 
+    # Use this flake's build, not one against the host nixpkgs, so the
+    # module gets the cached store path.
     nixosModules.default = {pkgs, ...}: {
       environment.systemPackages = [
-        (pkgs.callPackage ./package.nix {})
+        self.packages.${pkgs.stdenv.hostPlatform.system}.mitos
       ];
     };
 
