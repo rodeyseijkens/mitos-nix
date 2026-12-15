@@ -4,6 +4,30 @@ Unofficial Nix package for [Mitos](https://mitos.computer) - a fast and minimal 
 
 The package uses the official prebuilt Linux release archive from GitHub, so no Rust toolchain or grammar compilation is required. It bundles the `ms` executable together with its `runtime/` directory (themes, queries, dictionaries, and compiled grammars), shell completions, a desktop entry, and an icon.
 
+## Binary cache
+
+The Auto Update workflow pushes every x86_64-linux build to
+`mitos-nix.cachix.org`. With the cache enabled, Nix downloads the finished
+package instead of fetching and patching the release archive itself.
+
+The flake lists the cache in its `nixConfig`, but Nix only applies that for
+trusted users, so enable it yourself. On NixOS:
+
+```nix
+nix.settings = {
+  substituters = [ "https://mitos-nix.cachix.org" ];
+  trusted-public-keys = [ "mitos-nix.cachix.org-1:3zMAeR9WMWP0WzZq/CoL079bFFZDMxUfa7EXh05sCfM=" ];
+};
+```
+
+Elsewhere, run `cachix use mitos-nix`, or pass `--accept-flake-config` if your
+user is in `trusted-users`.
+
+The cache holds builds made against this flake's pinned nixpkgs. With
+`inputs.nixpkgs.follows = "nixpkgs"` or the overlay, the package builds against
+your nixpkgs, gets a different store path, and is built locally. Drop the
+`follows` line and use `mitos.packages.x86_64-linux.*` to get the cached build.
+
 ## Installation
 
 ### NixOS (Recommended)
