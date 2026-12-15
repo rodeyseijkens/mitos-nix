@@ -1,6 +1,13 @@
 {
   description = "Mitos - a fast and minimal modal text editor";
 
+  # Prebuilt packages from CI. Nix applies these only for trusted users, and
+  # asks first unless run with --accept-flake-config.
+  nixConfig = {
+    extra-substituters = ["https://mitos-nix.cachix.org"];
+    extra-trusted-public-keys = ["mitos-nix.cachix.org-1:3zMAeR9WMWP0WzZq/CoL079bFFZDMxUfa7EXh05sCfM="];
+  };
+
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
   outputs = {self, nixpkgs}: let
